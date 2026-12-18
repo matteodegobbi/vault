@@ -29,17 +29,17 @@ $$x_1 a_1 + x_2 a_2 + \dots + x_n a_n = b.$$
 
 - If $b = 0$, the system $Ax = 0$ is called **homogeneous** (it always has at least the trivial solution $x = 0$).
 - If $b \neq 0$, the system $Ax = b$ is called **inhomogeneous**.
-	
+
 ---
 
 ## 2. Image and kernel: existence and uniqueness
 
 The two fundamental subspaces associated with $\Phi(x) = Ax$ completely determine how many solutions $Ax = b$ has.
 
-| Subspace | Definition | Lives in | Dimension | Role for $Ax = b$ |
-|---|---|---|---|---|
-| **Image / Column space** | $\operatorname{Im}(\Phi) = \{Ax : x \in \mathbb{R}^n\} = \operatorname{span}[a_1, \dots, a_n]$ | $\mathbb{R}^m$ (codomain) | $\operatorname{rk}(A)$ | **Existence:** $Ax = b$ is solvable $\iff b \in \operatorname{Im}(\Phi)$ |
-| **Kernel / Null space** | $\ker(\Phi) = \{x \in \mathbb{R}^n : Ax = 0\}$ | $\mathbb{R}^n$ (domain) | $n - \operatorname{rk}(A)$ | **Uniqueness:** solution is unique $\iff \ker(\Phi) = \{0\}$ |
+| Subspace                 | Definition                                                                                     | Lives in                  | Dimension                  | Role for $Ax = b$                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------- | -------------------------- | ------------------------------------------------------------------------ |
+| **Image / Column space** | $\operatorname{Im}(\Phi) = \{Ax : x \in \mathbb{R}^n\} = \operatorname{span}[a_1, \dots, a_n]$ | $\mathbb{R}^m$ (codomain) | $\operatorname{rk}(A)$     | **Existence:** $Ax = b$ is solvable $\iff b \in \operatorname{Im}(\Phi)$ |
+| **Kernel / Null space**  | $\ker(\Phi) = \{x \in \mathbb{R}^n : Ax = 0\}$                                                 | $\mathbb{R}^n$ (domain)   | $n - \operatorname{rk}(A)$ | **Uniqueness:** solution is unique $\iff \ker(\Phi) = \{0\}$             |
 
 ### Existence via the image
 A solution exists if and only if $b$ can be "reached" by $\Phi$, i.e., $b$ is a linear combination of the columns of $A$:
@@ -55,6 +55,8 @@ Equivalently, $\dim(\ker(\Phi)) = n - \operatorname{rk}(A)$, which equals the nu
 
 > [!tip] Underdetermined systems ($m < n$)
 > Whenever there are more unknowns than equations, $\operatorname{rk}(A) \le m < n$, so $\dim(\ker(\Phi)) \ge 1$. Thus $Ax = 0$ always has infinitely many solutions, and $Ax = b$ can never have a *unique* solution (only $0$ or $\infty$).
+
+In the [[Injectivity, Surjectivity and Invertibility of Linear Functions]] note considerations on why an invertible matrix must be square in relation to rank-nullity theorem.
 
 ---
 
@@ -95,9 +97,9 @@ Geometrically, the solution set of $Ax = b$ is simply the kernel **translated** 
 
 ---
 
-## 5. How to compute them (3-step recipe)
+## 5. How to compute them
 
-1. **Reduce to RREF:** Apply Gaussian elimination to the augmented matrix $[A \mid b]$ to obtain reduced row-echelon form.
+1. **Reduce to RREF:** Apply [[Gaussian Elimination]] to the augmented matrix $[A \mid b]$ to obtain reduced row-echelon form.
    - Check consistency: if any row reads $[0 \;\cdots\; 0 \mid c]$ with $c \neq 0$, then $b \notin \operatorname{Im}(\Phi)$ and there is **no solution**.
 2. **Find a particular solution $x_p$:** Set all **free variables** (non-pivot columns) to $0$ and read off the **basic variables** (pivot columns) directly from the right-hand side.
 3. **Find a basis of $\ker(\Phi)$:** Express each non-pivot column as a linear combination of the pivot columns, or use the **Minus-1 Trick**:

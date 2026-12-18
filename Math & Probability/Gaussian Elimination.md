@@ -1,7 +1,15 @@
-
-#### aliases: [Gaussian elimination, REF, RREF, Minus-1 Trick, linear system solutions] tags: [linalg]
+---
+aliases:
+  - Gaussian elimination
+  - Minus-1 Trick
+  - REF
+  - RREF
+  - linear system solutions
+tags:
+  - linalg
+---
 #linalg
-### 2.3 Solving Systems & Gaussian Elimination
+### Solving Systems & Gaussian Elimination
 
 > [!summary] TL;DR
 > Any system of linear equations $\boldsymbol{Ax} = \boldsymbol{b}$ can be solved systematically in **three steps**:
@@ -29,7 +37,7 @@ For a linear system $\boldsymbol{Ax} = \boldsymbol{b}$ ($\boldsymbol{A} \in \mat
 > [!example] Intuition with a simple system
 > Consider:
 > $$\begin{bmatrix} 1 & 0 & 8 & -4 \\ 0 & 1 & 2 & 12 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} = \begin{bmatrix} 42 \\ 8 \end{bmatrix}$$
-> * **Particular solution:** $\boldsymbol{b} = 42\boldsymbol{c}_1 + 8\boldsymbol{c}_2 \implies \boldsymbol{x}_p =^\top$.
+> - Particular solution: $\boldsymbol{b} = 42\boldsymbol{c}_1 + 8\boldsymbol{c}_2 \implies \boldsymbol{x}_p = \begin{bmatrix} 42 & 8 & 0 & 0 \end{bmatrix}^\top$.
 > * **Homogeneous solutions:** Express the 3rd and 4th columns using the first two:
 >   * $\boldsymbol{c}_3 = 8\boldsymbol{c}_1 + 2\boldsymbol{c}_2 \implies 8\boldsymbol{c}_1 + 2\boldsymbol{c}_2 - \boldsymbol{c}_3 = \mathbf{0}$
 >   * $\boldsymbol{c}_4 = -4\boldsymbol{c}_1 + 12\boldsymbol{c}_2 \implies -4\boldsymbol{c}_1 + 12\boldsymbol{c}_2 - \boldsymbol{c}_4 = \mathbf{0}$
